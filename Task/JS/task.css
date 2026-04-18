@@ -1,0 +1,32 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: teal;
+    height: 100vh;
+
+}
+
+.container{
+    text-align: center;
+    background: rgb(153, 136, 136);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.counter{
+    font-size: 5rem;
+    margin: 1 rem 0;
+}
+
+button{
+    padding: 10px 20px;
+    margin: 5px;
+    /* gap: 5px; */
+    cursor: pointer;
+    color: rgb(0, 0, 0);
+    font-weight: 900;
+    background: #b3a9a9;
+}
+

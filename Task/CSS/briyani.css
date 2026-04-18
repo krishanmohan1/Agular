@@ -1,0 +1,42 @@
+body {
+    font-family: Georgia, serif;
+    margin: 40px;
+}
+
+ 
+h1 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+ 
+.biryani > li {
+    color: goldenrod;
+}
+
+.biryani ul li {
+    color: black;
+}
+
+.paneer {
+    color: teal;
+}
+
+ 
+.jet li {
+    color: goldenrod;
+}
+
+ 
+.lassi > li {
+    color: green;
+}
+
+.lassi ul li {
+    color: red;
+}
+
+ 
+ul {
+    margin-left: 30px;
+} 

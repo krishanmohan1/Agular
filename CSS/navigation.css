@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+    /* background: rgb(159, 163, 159); */
+}
+
+
+nav{
+    height:5vh ;
+    background: rgb(21, 108, 108);
+    padding: 1rem;
+}
+
+nav ul{
+    list-style-type: none;
+    display: flex;
+    /* flex-direction:; */
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    justify-content: flex-end;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+
+nav a:hover{
+    background-color: #555;
+    border-radius: 4px;
+
+}
+
+
+main{
+    background-color: rgb(149, 94, 22);
+    height: 100%;
+    width: 100vw;
+}

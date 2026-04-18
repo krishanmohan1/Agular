@@ -1,0 +1,74 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: rgb(32, 223, 223);
+}
+
+h1{
+    text-align: center;
+    color: chartreuse;
+}
+
+main{
+    height: 80vh;
+    width: 70%;
+    border: 2px solid black;
+    margin: auto;
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;   
+
+    gap: 10px;
+}
+
+section{
+    border: 2px solid gray;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ 
+.box1{
+    background: green;
+    grid-column: 1 / 4;
+    grid-row: 1 / 2;
+}
+
+ 
+.box2{
+    background: green;
+    grid-column: 1 / 2;
+    grid-row: 2 / 4;
+}
+
+ 
+.box3{
+    background: green;
+    grid-column: 2 / 4;
+    grid-row: 2 / 3;
+}
+
+ .box4{
+    background: green;
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+}
+
+ .box5{
+    background: green;
+    grid-column: 3 / 4;
+    grid-row: 3 / 4;
+}
+
+ 
+.box6{
+    background: green;
+    grid-column: 1 / 4;
+    grid-row: 4 / 5;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi Step Form</title>
+  <link rel="stylesheet" href="personalinfo.css">
+</head>
+<body>
+
+<div class="container">
+
+ 
+  <div class="sidebar">
+    <div class="step active">1 <span>YOUR INFO</span></div>
+    <div class="step">2 <span>SELECT PLAN</span></div>
+    <div class="step">3 <span>ADD-ONS</span></div>
+    <div class="step">4 <span>SUMMARY</span></div>
+  </div>
+
+ 
+  <div class="form-section">
+
+    <h2>Personal Info</h2>
+    <p>Please provide your name, email address, and phone number.</p>
+
+    <form>
+      <label>Name</label>
+      <input type="text" placeholder="e.g. Stephen King">
+
+      <label>Email Address</label>
+      <input type="email" placeholder="e.g. stephenking@gmail.com">
+
+      <label>Phone Number</label>
+      <input type="text" placeholder="e.g. +1 234 567 890">
+
+      <button type="button" id="nextBtn">Next Step</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

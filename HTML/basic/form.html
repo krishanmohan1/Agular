@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    
+    <form action="">
+
+        <fieldset>
+            <legend>Application</legend>
+
+        <label for="useremail" >Email:</label>
+        <input type="email"  id="useremail">
+        <br><br>
+        <label for="">Enter Your Gender</label>
+        <br><br>
+
+        <!-- Drop down using select  -->
+
+        <select name="country" id="">
+            <optgroup label="ASIA">
+                <option value="" selected disabled >select</option>
+                <option value="india">india</option>
+                <option value="china">china</option>
+                <option value="nepal">nepal</option>
+                <option value="sirlanka">sirlanka</option>
+                <option value="pakistan">pakistan</option>
+            </optgroup>
+            <optgroup label="EUROPE">
+                <option value="ENGLAND">ENGLAND</option>
+                <option value="IRAN">IRAN</option>
+                <option value="TEHRAN">TEHRAN</option>
+                <option value="DUABI">DUBAI</option>
+            </optgroup>
+        </select>
+
+        <!-- Input as age -->
+
+        <label for="age">Enter your age :</label>
+        <input type="number" name="" id="age" min="0" max="100">
+        <br> <br>
+
+        <label for="time">Select Time:</label>
+        <input type="time" name="" id="time">
+        <br><br>
+
+        <label for="date">Enter date: </label>
+        <input type="date" name="" id="date">
+        <br><br>
+
+        <label for="date">Enter Mob: </label>
+        <input type="tel" name="" id="date" minlength="10" maxlength="10" pattern="[0-9]{10}">
+        <br><br>
+
+        <input type="range" name="" id="" min="1" max="100" step="5">
+
+
+        <label for="url">Enter your git url; </label>
+        <input type="url" name="" id="url">
+        <br><br>
+
+        <!--  it will accept only pdf , use accept-".pdf" -->
+        <label for="resume">upload Resume:</label>
+        <input type="file" value="" name="" id="resume" accept=".pdf">
+        <br><br>
+
+
+
+        <input type="radio" name="Gender"> <label for="" >Male</label>
+        <br>
+        <input type="radio" name="Gender"> <label for="">Female</label>
+        <br>
+        <input type="radio" name="Gender" value="trans"> <label for="">Trans</label>
+        <br>
+
+
+        <label for="">Enter Your CheckBox</label>
+        <br>
+        <input type="checkbox" > <label for="">HTML</label>
+        <br>
+        <input type="checkbox" > <label for="">CSS</label>
+        <br>
+        <input type="checkbox" > <label for="">JS</label>
+        <br>
+
+
+
+        <label >Password:</label>
+        <input type="password" >
+        <br>
+
+
+        <label for="">Feebback</label>
+        <br>
+        <textarea name="" id=""></textarea>
+
+
+        <!-- Two way make button -->
+         <input type="submit" >
+         <input type="reset" >
+         <!-- <button type="reset">reset</button> -->
+
+        </fieldset>
+    </form>
+
+</body>
+</html>

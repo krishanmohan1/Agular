@@ -1,0 +1,76 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: rgb(21, 159, 113);
+}
+
+nav {
+    height: 70px;
+    width: 100%;
+    background-color: rgb(100, 210, 210);
+    display: flex;
+    align-items: center;   /* added for vertical center */
+    justify-content: space-between; /* better layout */
+    padding: 0 20px;       /* spacing */
+}
+
+ul {
+    display: flex;
+    width: 80%;
+    justify-content: space-around;
+    list-style: none;      /* remove bullets */
+    margin: 0;
+    padding: 0;
+}
+
+ul > li > a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+.themeBtn {
+    background-color: red   /* ❌ removed quotes */
+    /* color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer; */
+}
+main {
+    /* background-color: #fff; */
+    width: 100%;
+    /* min-height: 100vh; */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 20px;
+}
+
+main > div {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Circle Image */
+main > div img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover; /* important for proper fit */
+    border: 4px solid #eee;
+}
+
+/* Title below */
+main > div h2 {
+    margin-top: 10px;
+    font-size: 18px;
+    text-align: center;
+}

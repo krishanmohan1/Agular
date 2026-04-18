@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pizza Mania</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eee;
+        margin: 0;
+    }
+
+ 
+    .top-bar {
+        background: yellow;
+        text-align: center;
+        font-weight: bold;
+        padding: 10px;
+        font-size: 20px;
+    }
+
+ 
+    .container {
+        width: 80%;
+        margin: 20px auto;
+        background: #f9f9f9;
+        padding: 20px;
+        border: 5px solid #ccc;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: inline-block;
+        width: 200px;
+        margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+        padding: 5px;
+        margin-bottom: 10px;
+    }
+
+    .highlight {
+        background: yellow;
+        font-weight: bold;
+    }
+
+ 
+    .menu-item {
+        display: flex;
+        align-items: center;
+        margin: 20px 0;
+    }
+
+    .menu-item img {
+        width: 60px;
+        margin-right: 20px;
+    }
+
+    .menu-item select {
+        margin-left: 10px;
+    }
+
+ 
+    .extra {
+        margin-top: 30px;
+    }
+
+    .extra-row {
+        display: flex;
+        align-items: center;
+        margin: 15px 0;
+    }
+
+    .extra-row span {
+        width: 200px;
+    }
+
+    textarea {
+        width: 300px;
+        height: 80px;
+    }
+
+    .submit-btn {
+        text-align: right;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 8px 15px;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">🍕 Pizza Mania 🍕</div>
+
+<div class="container">
+
+<h2>🍕 Pizza Order Here 🍕</h2>
+
+<form>
+
+    <label>First Name:</label>
+    <input type="text" placeholder="First Name"><br>
+
+    <label>Last Name:</label>
+    <input type="text" placeholder="Last Name"><br>
+
+    <label>Email:</label>
+    <input type="email" placeholder="abc@example.com"><br>
+
+    <label>Contact:</label>
+    <input type="text" placeholder="Ex-9898989898"><br>
+
+    <label>Preferred Delivery Date:</label>
+    <input type="date"><br>
+
+    <label>Size:</label>
+    Small <input type="radio" name="size">
+    Medium <input type="radio" name="size">
+    Large <input type="radio" name="size"><br><br>
+
+    <label class="highlight">Outlet:</label>
+    <select>
+        <option>Select Outlet</option>
+        <option>Outlet 1</option>
+        <option>Outlet 2</option>
+    </select>
+
+    <h3>Menu ↓</h3>
+
+ 
+    <div class="menu-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png">
+        <input type="checkbox"> Hawaiian (150 ₹ <del>170 ₹</del>)
+        <select>
+            <option>1</option>
+            <option>2</option>
+        </select>
+    </div>
+
+    <div class="menu-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png">
+        <input type="checkbox"> Pepperoni (140 ₹ <del>160 ₹</del>)
+        <select>
+            <option>1</option>
+            <option>2</option>
+        </select>
+    </div>
+
+    <div class="menu-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/5787/5787016.png">
+        <input type="checkbox"> Vegetable (130 ₹ <del>150 ₹</del>)
+        <select>
+            <option>1</option>
+            <option>2</option>
+        </select>
+    </div>
+
+ 
+    <div class="extra">
+        <h3>Extra Details ↓</h3>
+
+        <div class="extra-row">
+            <span>💳 Credit Card:</span>
+            <input type="text" placeholder="1234-5678-9123-1111">
+            <button type="button">Verify Card</button>
+        </div>
+
+        <div class="extra-row">
+            <span>📍 Pin:</span>
+            <input type="text" placeholder="421604">
+        </div>
+
+        <div class="extra-row">
+            <span class="highlight">Upload photo for discount:</span>
+            <input type="file">
+        </div>
+
+        <div class="extra-row">
+             <span class="highlight">Additional Note:</span></>
+            <textarea placeholder="If any additional requirement please mention here"></textarea>
+        </div>
+
+        <div class="extra-row">
+            <span class="highlight">Rating:</span>
+            <input type="range">
+        </div>
+    </div>
+
+    <div class="submit-btn">
+        <button type="submit">Submit Order</button>
+    </div>
+
+</form>
+
+</div>
+
+</body>
+</html>

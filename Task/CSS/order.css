@@ -1,0 +1,101 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #e0e8ff;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 350px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.hero {
+  width: 100%;
+}
+
+/* Content */
+.content {
+  padding: 25px;
+  text-align: center;
+}
+
+.content h2 {
+  margin-bottom: 10px;
+}
+
+.content p {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 20px;
+}
+
+/* Plan Box */
+.plan-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f7ff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.plan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan h4 {
+  font-size: 14px;
+}
+
+.plan span {
+  font-size: 12px;
+  color: gray;
+}
+
+.plan-box a {
+  font-size: 12px;
+  color: blue;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Buttons */
+.payment-btn {
+  width: 100%;
+  padding: 12px;
+  background: #382ae1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.payment-btn:hover {
+  background: #1f1ab2;
+}
+
+.cancel-btn {
+  background: none;
+  border: none;
+  color: gray;
+  cursor: pointer;
+}

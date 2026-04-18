@@ -1,0 +1,118 @@
+/* Reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+/* Container */
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #a8f0e2;
+}
+
+/* Card */
+.card{
+    background-color: #008080;
+    padding: 25px;
+    border-radius: 15px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+h1{
+    text-align: center;
+    color: white;
+    text-decoration: underline;
+}
+
+/* Section */
+section{
+    width: 100%;
+}
+
+/* Box */
+.box{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input group */
+.input-group{
+    display: flex;
+    gap: 10px;
+}
+
+/* Input */
+input{
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background-color: #e6d3b3;
+}
+
+/* Add Button */
+#btn{
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e6d3b3;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* List */
+ul{
+    list-style: none;
+}
+
+/* List item */
+li{
+    background-color: white;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Buttons inside list */
+li button{
+    margin-left: 5px;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Delete button */
+.deleteBtn{
+    background-color: #ff6b6b;
+    color: white;
+}
+
+/* Complete button */
+.completeBtn{
+    background-color: #4caf50;
+    color: white;
+}
+
+/* Hover effects */
+button:hover{
+    opacity: 0.85;
+}

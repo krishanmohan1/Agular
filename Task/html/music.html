@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+
+ 
+    .header {
+      background: linear-gradient(to right, #2c3e50, #4b6cb7);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+ 
+    .container {
+      width: 70%;
+      margin: 30px auto;
+      background-color: white;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+ 
+    .music-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .music-item {
+      display: flex;
+      align-items: center;
+      background: #0f172a;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+ 
+    .circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid red;
+      margin-right: 20px;
+      background: #94a3b8;
+    }
+
+ 
+    audio {
+      width: 100%;
+    }
+
+    .audio-container {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Music App</div>
+
+  <div class="container">
+    <div class="music-list">
+
+  
+      <div class="music-item">
+        <div class="circle"></div>
+        <div class="audio-container">
+          <audio controls>
+            <source src="audio1.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+ 
+      <div class="music-item">
+        <div class="circle"></div>
+        <div class="audio-container">
+          <audio controls>
+            <source src="audio2.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+ 
+      <div class="music-item">
+        <div class="circle"></div>
+        <div class="audio-container">
+          <audio controls>
+            <source src="audio3.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+    
+      <div class="music-item">
+        <div class="circle"></div>
+        <div class="audio-container">
+          <audio controls>
+            <source src="audio4.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

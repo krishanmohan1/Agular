@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form HTML</title>
+  </head>
+  <body>
+    <center>
+    
+    <fieldset>
+      <legend>Application Deatails</legend>
+      <form action="">
+        <label for="fistName">First Name: </label>
+        <input type="text" name="" id="fistName" /> <br />
+
+        <label for="lastName">Last Name: </label>
+        <input type="text" name="" id="lastName" /> <br />
+
+        <label for="email">Email: </label>
+        <input type="email" name="" id="email" /> <br />
+
+        <p>Gender:</p>
+        <label for="male">Male</label>
+        <input type="radio" name="gender" id="male" /> <br />
+        <label for="Female">Female</label>
+        <input type="radio" name="gender" id="Female" />
+
+        <br /><br />
+
+        <label for="contact">Contact: </label>
+        <input
+          type="tel"
+          name=""
+          id="contact"
+          minlength="10"
+          maxlength="10"
+          pattern="[0-9]{10}"
+        />
+
+        <br /><br />
+        <label for="">Qualification: </label>
+        <input type="file" name="" id="" accept=".pdf" />
+        <br /><br />
+
+        <label for="">Joining Date</label>
+        <input type="date" name="" id="" />
+        <br /><br />
+
+        <label for="">Skill:</label> <br />
+
+        <input type="checkbox" name="check" value="js" id="" />
+        <label for="">JavaScript</label>
+
+        <input type="checkbox" name="check" value="java" id="check" />
+        <label for="check">JAVA</label> <br />
+
+        <input type="checkbox" name="check" id="" />
+        <label for="">React</label>
+        <input type="checkbox" name="check" id="" />
+        <label for="">Express</label> <br />
+
+        <input type="checkbox" name="check" id="" />
+        <label for="">Python</label>
+        <input type="checkbox" name="check" id="" />
+        <label for="">SQL</label>
+        <br />
+
+        <label for="">Year Of Experince: </label>
+        <input type="range" name="" id="" min="10" max="100" step="2"/>
+
+        <input type="submit" />
+      </form>
+    </fieldset>
+    </center>
+  </body>
+</html>

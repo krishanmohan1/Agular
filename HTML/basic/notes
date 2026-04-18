@@ -1,0 +1,129 @@
+------------------ANCHOR TAG -------------------------
+
+Semantic Tag Is my HomeWork
+Anchor Tag:
+    to redirect the current webpage to another webpage.
+
+<a></a> -> it behave 
+but with element specific attribute href it become as a link
+<a href="" > content </a> --> it makes it as a link 
+unvisted -> blue
+visited -> purple
+active -> red
+
+target attribute :
+    _self   -> default
+    _blank  -> in new tab
+    _parent -> we use this in iframe tag
+
+in href="" we pass the path , it can be absolute and relative 
+
+
+-------------IMAGE HANDELLING--------------------
+
+<img src="" alt="" />   -> AutoClosing Tag
+    src , alt = attribute
+    in src we pass the path -> it can be Relative and Absolute
+
+    It is Inline-Block element it has both property
+
+    its path has two type one is relative and one is absolute
+
+------------List Order and Unorderd----------------
+It is a set of related element
+    1. Unorderd list
+    2. Ordered list
+    3. Discription list
+
+it attribute is type -> disk (default One ), circle , square
+it has type 1, i, I, start
+
+-------------Discription List --------------------
+<dl>    --> decription list
+    <dt>    --> description term
+        <dd>    -->description data
+        </dd>
+    </dt>
+</dl>
+
+
+---------------------Table ------------------
+<Table>     -> parent tag
+
+    <tr>
+        <th></th>
+        <th></th>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td></td>
+    </tr>
+
+</Table>
+
+in table 
+we have thead tbody tfoot 
+we have then cellspacing and cellpadding 
+Then we have EMOJI
+
+HTML ENTITY -> 
+&gt;
+&lt;
+&nbsp; -> space
+
+
+-------------------How to generate The QR ---------------------
+
+we use the QR Generator API
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.amazon.com/" alt="QR">
+
+in this after data= 
+you have give the thing you want show when the QR gets Scanned;
+
+-------------------iframe tag---------------------------------
+
+youtube video or another web page 
+allowes user to embeed one page into another page.
+
+you have use iframe tag , it embed code and use it.
+
+
+Q How to embed google map in website .
+
+
+--------------------------Audio and Video -----------------
+<video controlls loop  autoplay muted poster="">
+autoplay will work only with muted , other wise it will work
+poster we use to add thumnail in the video
+
+</video>
+
+in Audio 
+
+<audio src="" controlls loop autoplay(but it is depricated and not recommended) muted>
+</audio>
+
+
+-----------------------HTML FORMS-----------------------------------
+
+action attribute -> it specify where will the data go after the sumbit of form 
+to take data we use input field , it has attribute type
+<lable></lable> -> it tell us what we have to enter
+<input></input> -> 
+<fieldset></fieldset> -> inside form , to warp all the field
+<legend></legend> -> it gives name to the field Set
+
+for and id -> develop relation between them in form 
+
+in radio we use name attribute to make only one get selected , and we do this only input for radio,
+but what is this name attribute do-> in bakend when we send data it works as key in key:value 
+
+in list what if we use type="A" start="26" -> output : Z AA AB AC 
+
+form element - fieldset, legend, textarea, input, lable, select, name, value , placeholder, selected, disabled, reuired , enabled
+form validation:
+type - email , password, date , number , time , file  another thing is accept=".pdf", url , 
+
+

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="contactUs.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Contact Us</h2>
+
+    <form>
+        <div class="row">
+            <div class="input-group">
+                <label>First Name *</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Last Name *</label>
+                <input type="text" required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address *</label>
+            <input type="email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Query Type *</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="query"> General Enquiry
+                </label>
+                <label>
+                    <input type="radio" name="query"> Support Request
+                </label>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Message *</label>
+            <textarea rows="5" required></textarea>
+        </div>
+
+        <div class="checkbox">
+            <label>
+                <input type="checkbox"> I consent to being contacted by the team *
+            </label>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

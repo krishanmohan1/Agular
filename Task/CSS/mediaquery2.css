@@ -1,0 +1,77 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 90%;
+    margin: 40px auto;
+    height: 500px;
+    display: grid;
+    gap: 5px;
+
+ 
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 80px 1fr 80px;
+
+    grid-template-areas:
+        "header header header"
+        "left main right"
+        "footer footer footer";
+}
+
+ 
+header {
+    grid-area: header;
+    background: #a8b6d1;
+}
+
+.left {
+    grid-area: left;
+    background: #cbb6d9;
+}
+
+main {
+    grid-area: main;
+    background: #d9d9dd;
+}
+
+.right {
+    grid-area: right;
+    background: #e6d8ad;
+}
+
+footer {
+    grid-area: footer;
+    background: #a8b6d1;
+}
+
+ 
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 80px 1fr 1fr 80px;
+
+        grid-template-areas:
+            "header header"
+            "left right"
+            "main main"
+            "footer footer";
+    }
+}
+
+ 
+@media (max-width: 360px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 70px 100px 1fr 100px 70px;
+
+        grid-template-areas:
+            "header"
+            "left"
+            "main"
+            "right"
+            "footer";
+    }
+}

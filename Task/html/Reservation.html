@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+</head>
+<body style=" justify-content: center; align-items: center;">
+    <center>
+
+    <form action="success.html" method="get" >
+
+        <fieldset style=" height: 300px; width: 600px;">
+            <legend>Reservation Form</legend>
+            <Label for="Name">Name:</Label>
+            <input type="text" name="Name" id="name" placeholder=" First Name" required> &nbsp; &nbsp;
+            <input type="text" name="Name" id="name" placeholder="Last Name" required>
+             <br> <br>
+             <label for=" Phone Number">Phone Number:</label>
+             <input type="tel" pattern="[0-9]{10}" name="phone">
+             <br><br>
+             <label for=" email">Email</label>
+             <input type="email" name="email">
+             <br><br>
+
+             <label for=" CheckDate">Check Date</label> 
+             <input type="date" name="date" id="date" required>
+                &nbsp; &nbsp;
+             <label for="CheckOutDate">Check Out Date</label>
+             <input type="date" name="date" id="date" required>
+             <br> <br>
+             <label for="Special Requirements">Special Requirements:</label>
+             <textarea name="Special Requirements" id="Special Requirements" maxlength="300"></textarea>
+
+        </fieldset>
+
+    </form>
+    </center>
+    
+</body>
+</html>
