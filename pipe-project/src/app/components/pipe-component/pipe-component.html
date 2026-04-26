@@ -1,0 +1,28 @@
+<h1 class="text-center">UserData</h1>
+
+<table>
+    <tr>
+        <th>Name </th>
+        <th>age</th>
+        <th>city</th>
+        <th>des</th>
+        <th>salary</th>
+    </tr>
+
+    @for(data of userdata; track $index){
+        <tr>
+            <td>{{data.name | uppercase }}</td>
+            <td>{{data.age }} </td>
+            <td>{{data.city | reversePipe}}</td>
+            <td>{{data.des | slice:0:4}}</td>
+            <td>{{data.salary | addSalary | currency:'INR'}}</td>
+        </tr>
+    }@empty{
+        <p>Table is EMpty</p>
+
+    }
+</table>
+
+<h3>{{userdata | json}}</h3>
+
+<input type="text" (input)="handleInput($event)" >

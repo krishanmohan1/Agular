@@ -1,0 +1,34 @@
+<form action="" #formRef="ngForm" (ngSubmit)="handleSubmit(formRef)" class="form-container">
+<section>
+    <label class="form-label" for="username">Enter UserName:</label>
+    <input  class="form-input" type="text" name="username" id="username" #username="ngModel" required ngModel>
+</section>
+
+@if(username.touched && username.errors?.['required']){
+    <small class="form-error" >Username is required</small>
+}
+
+<section>
+    <label class="form-label" for="email">Enter You Email:</label>
+    <input  class="form-input" type="email" name="email" id="email" ngModel #email="ngModel" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" required>
+</section>
+
+
+@if(email.touched && email.errors?.['pattern']){
+    <small class="form-error" >email is invalid</small>
+}
+
+<section>
+    <label class="form-label" for="password">Enter Your Password:</label>
+    <input  class="form-input" type="password" name="password" id="password" minlength="6" maxlength="10" #password="ngModel" ngModel>
+</section>
+
+@if(password.touched && password.errors?.['minlength']){
+    <small class="form-error" >password is of range 6-10</small>
+}
+
+<button class="btn btn-primary" type="submit" [disabled]="formRef.invalid" >SubmitForm</button>
+<button class="btn btn-primary" type="reset" >ResetForm</button>
+</form>
+
+<!-- <p><a href="#">singup</a></p> -->

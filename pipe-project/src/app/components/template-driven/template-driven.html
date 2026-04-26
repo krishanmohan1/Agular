@@ -1,0 +1,74 @@
+<h1>Registration Form</h1>
+
+<form action="" #myForm="ngForm" (ngSubmit)="handleForm(myForm)">
+  <section>
+    <label for="name">Enter Name:</label>
+    <input type="text" name="name" id="name" ngModel required #nameRef="ngModel" />
+  </section>
+
+  @if(nameRef.touched && nameRef.errors?.['required']){
+    <small>Name is required </small>
+  }
+
+  <section>
+    <label for="email">Enter Email:</label>
+    <input type="email" name="email" id="email" ngModel required  #emailRef="ngModel" />
+  </section>
+
+  @if(emailRef.touched && emailRef.errors?.['required']){
+    <small>Email is required</small>
+  }
+
+  <section>
+    <label for="password">Enter Password</label>
+    <input type="password" name="password" id="password" ngModel #password="ngModel"  minlength="6">
+  </section>
+
+  @if(password.touched && password.errors?.['minlength']){
+    <small>It should be of length 6</small>
+  }
+
+  <p>select your gender</p>
+  <section class="radio">
+    <label for="male">Male</label>
+    <input type="radio" value="male" name="gender" id="male" ngModel required />
+
+    <label for="female">Female</label>
+    <input type="radio" value="female" name="gender" id="female" ngModel required />
+
+    <label for="other">Others</label>
+    <input type="radio" value="other" name="gender" id="other" ngModel required />
+  </section>
+
+  <P>Select Your country</P>
+  <select class="sel" name="country" ngModel>
+    <!-- <option class="opt" value="inda">India</option>
+        <option class="opt" value="pak">PAKISTAN</option>
+        <option class="opt" value="eng">ENGLAND</option>
+        <option class="opt" value="usa">USA</option>
+        <option class="opt" value="russia">RUSSIA</option>
+        <option class="opt" value="china">CHINA</option> -->
+    <option id="mohan[]" selected disabled>select</option>
+
+    @for (data of countryData; track data.countryCode) {
+      <option [value]="data.countryCode">{{ data.countryName }}</option>
+    }
+  </select>
+
+  <p>Select your skills</p>
+  <section class="skills">
+    <label for="java">JAVA</label>
+    <input type="checkbox" name="java" id="java" value="java" ngModel  (change)="handleCheck($event)" />
+
+    <label for="html">HTML</label>
+    <input type="checkbox" name="html" id="html" value="HTML" ngModel (change)="handleCheck($event)" />
+
+    <label for="css">CSS</label>
+    <input type="checkbox" name="css" id="css" value="CSS" ngModel  (change)="handleCheck($event)"/>
+  </section>
+
+  <section>
+    <button type="submit" [disabled]="myForm.invalid" >Submit</button>
+    <button type="reset">Reset</button>
+  </section>
+</form>

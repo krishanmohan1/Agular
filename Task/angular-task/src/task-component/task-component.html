@@ -1,0 +1,202 @@
+<div style="font-family: Arial; padding: 20px; line-height: 1.6">
+
+  <h1> Angular Practice Dashboard</h1>
+
+  <hr>
+
+  <!-- Task 1 -->
+  <section>
+    <h2> Toggle Message</h2>
+
+    <p *ngIf="howsAngular; else noData">
+       Hey! Angular is Interesting
+    </p>
+
+    <ng-template #noData>
+      <p> No bro, it's a lot of rules...</p>
+    </ng-template>
+
+    <button (click)="handleTask1()">
+      {{ howsAngular ? "Hide" : "Show" }}
+    </button>
+  </section>
+
+  <hr>
+
+  <!-- Task 2 -->
+  <section>
+    <h2> Fruit List</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>#</th>
+        <th>Fruit</th>
+      </tr>
+
+      <tr *ngFor="let fruit of fruits; let i = index; let first = first; let last = last">
+        <td>{{ i }}</td>
+        <td>
+          {{ fruit }}
+          <b *ngIf="first"> (First)</b>
+          <b *ngIf="last"> (Last)</b>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <!-- Task 3 -->
+  <section>
+    <h2> List Check</h2>
+
+    @if (task3.length > 0) {
+      <p> List is Not Empty</p>
+    } @else {
+      <p> No Data Available</p>
+    }
+  </section>
+
+  <hr>
+
+  <!-- Task 4 -->
+  <section>
+    <h2> Result Status</h2>
+
+    <p [ngClass]="marks > 50 ? 'pass' : 'fail'">
+      Marks: <b>{{ marks }}</b>
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- Task 5 -->
+  <section>
+    <h2> Font Controller</h2>
+
+    <p [ngStyle]="{'font-size.px': fontSize}">
+      Dynamic Font Size Text
+    </p>
+
+    <button (click)="increaseFont()">➕ Increase Font</button>
+  </section>
+
+  <hr>
+
+  <!-- Users -->
+  <section>
+    <h2> User List</h2>
+
+    <div *ngFor="let user of users"
+         [ngStyle]="{
+           'padding': '8px',
+           'margin-bottom': '5px',
+           'border': '1px solid gray'
+         }">
+
+      <b>{{user.name}}</b> ({{user.age}}) - 
+      <span>{{user.status}}</span>
+
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- @for -->
+  <section>
+    <h2> for Loop</h2>
+
+    @for (fruit of fruits; track $index; let i = $index) {
+      <p> {{i}} - {{fruit}}</p>
+    }
+  </section>
+
+  <hr>
+
+  <!-- @for empty -->
+  <section>
+    <h2> Empty Check</h2>
+
+    @for (item of task3; track $index) {
+      <p>{{item}}</p>
+    } @empty {
+      <p> No Data Available</p>
+    }
+  </section>
+
+  <hr>
+
+  <!-- Nested -->
+  <section>
+    <h2> Nested Flow</h2>
+
+    @if (users.length > 0) {
+      @for (user of users; track $index) {
+        <p> {{user.name}}</p>
+      }
+    } @else {
+      <p>No Users</p>
+    }
+  </section>
+
+  <hr>
+  <br>
+
+  <!-- Audio Player -->
+  <section>
+    <h2> Audio Player</h2>
+
+    <audio #audioPlayer [src]="audioList[currentIndex]"></audio>
+
+    <p><b>Now Playing:</b> {{ currentIndex + 1 }}</p>
+
+    <button (click)="prev(audioPlayer)">⏮ Prev</button>
+    <button (click)="toggle(audioPlayer)">
+      {{ isPlaying ? ' Pause' : ' Play' }}
+    </button>
+    <button (click)="next(audioPlayer)"> Next</button>
+  </section>
+
+  <hr>
+
+  <!-- Counter -->
+  <section>
+    <h2> Counter</h2>
+
+    <h3>Value: {{ count }}</h3>
+
+    <button (click)="decrement()">➖</button>
+    <button (click)="increment()">➕</button>
+  </section>
+
+  <hr>
+
+  <!-- Content -->
+  <section>
+    <h2> Media Section</h2>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap">
+
+      <div>
+        <p><b>Image</b></p>
+        <img src="https://via.placeholder.com/150">
+      </div>
+
+      <div>
+        <p><b>Audio</b></p>
+        <audio controls src="https://www.w3schools.com/html/horse.mp3"></audio>
+      </div>
+
+      <div>
+        <p><b>Video</b></p>
+        <video width="200" controls>
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+        </video>
+      </div>
+
+    </div>
+
+    <p> This is projected-style content</p>
+  </section>
+
+</div>

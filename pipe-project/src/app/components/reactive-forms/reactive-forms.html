@@ -1,0 +1,95 @@
+<h1>Registration Form</h1>
+<form action="" (ngSubmit)="handleForm(form)" [formGroup]="form">
+
+    <section>
+        <label for="name">Enter Name:</label>
+        <input type="text" name="name" id="name" formControlName="name">
+    </section>
+
+    @if(form.get('name')?.touched && form.get('name')?.errors?.['required']){
+        <small style="color: red;">name field is mandatory</small>
+    }
+
+    @if(form.get('name')?.touched && form.get('name')?.errors?.['username']){
+        <small style="color: red;">This Username Already Exist</small>
+    }
+
+    <section>
+        <label for="email">Enter Email:</label>
+        <input type="email" name="email" id="email" formControlName="email">
+    </section>
+
+    @if(form.get('email')?.touched && form.get('email')?.errors?.['required']){
+        <small style="color: red;">Email is Required</small>
+    }
+
+        <section>
+        <label for="password">Enter password:</label>
+        <input type="password" name="password" id="password" formControlName="password"  minlength="6">
+        </section>
+        
+        @if(form.get('password')?.touched && form.get('password')?.errors?.['required']){
+        <small style="color:red;">Password is required</small>
+        }
+
+        @if(form.get('password')?.touched && form.get('password')?.errors?.['minlength']){
+        <small style="color:red;">Minimum 6 characters required</small>
+        }
+
+    <p>select your gender</p>
+    <section class="radio">
+        <label for="male">Male</label>
+        <input type="radio"  id="male" formControlName="gender" value="male" required>
+
+        <label for="female">Female</label>
+        <input type="radio"  id="female" formControlName="gender" value="female" required>
+
+        <label for="other">Others</label>
+        <input type="radio"  id="other" formControlName="gender" value="other" required>
+    </section>
+
+    @if(form.get('gender')?.untouched && form.get('gender')?.errors?.['required'] ){
+        <small style="color: red;" >Gender is mandatory</small>
+    }
+
+    <!-- <P>Select Your country</P>
+    <select name="country" id="" formControlName="country">
+        <option value="" selected disabled>select</option>
+        <option value="ind">India</option>
+        <option value="pak">PAKISTAN</option>
+        <option value="eng">ENGLAND</option>
+        <option value="usa">USA</option>
+        <option value="russia">RUSSIA</option>
+        <option value="china">CHINA</option>
+    </select> -->
+
+    <!-- recommended -->
+
+    <select name="" id="" formControlName="country">
+        <option value="" disabled>-- Select Country --</option>
+        @for(data of country; track data){
+            <option [value]="data">{{data}}</option>
+        }
+    </select>
+
+
+    <p>Select your skills</p>
+    <section class="skills">
+        <label for="java">java</label>
+        <input type="checkbox" value="java" id="java"  (change)="handleChange($event)" >
+        
+        <label for="html">HTML</label>
+        <input type="checkbox" value="html" id="html"  (change)="handleChange($event)">
+        
+        <label for="css">CSS</label>
+        <input type="checkbox" value="css" id="css"  (change)="handleChange($event)">
+    </section>
+
+
+
+    <section>
+        <button type="submit" [disabled]="!form.valid" >Submit </button>
+        <button type="reset">Reset </button>
+    </section>
+
+</form>

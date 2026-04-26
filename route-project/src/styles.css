@@ -1,0 +1,12 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+
+li {
+  list-style: none;
+}
+
+.active {
+  @apply bg-amber-800 text-white;
+}

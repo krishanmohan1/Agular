@@ -1,0 +1,8 @@
+<h2>Product List</h2>
+
+@for(product of products(); track product){
+    <h3>{{ product.title }}</h3>
+    <p>{{ product.price }}</p>
+    <img [src]="product.images[0]" width="150">
+  <hr>
+}
