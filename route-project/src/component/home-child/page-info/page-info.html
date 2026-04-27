@@ -1,10 +1,158 @@
-<div class="grid grid-cols-3 gap-4">
-  <div *ngFor="let product of products" class="bg-white p-4 rounded shadow">
-    
-    <img [src]="product.images[0]" class="h-40 w-full object-cover rounded" />
+<!-- NOTIFICATION TOAST -->
+<div class="toast" *ngIf="notification" [ngClass]="notification.type">
+  <span class="toast-icon">{{ notification.type === 'success' ? '✓' : '✕' }}</span>
+  {{ notification.message }}
+</div>
 
-    <h2 class="font-bold mt-2">{{ product.title }}</h2>
-    <p class="text-gray-600">{{ product.price }} ₹</p>
+<!-- HEADER -->
+<div class="dashboard-header">
+  <div class="header-left">
+    <div class="logo-mark">P</div>
+    <div>
+      <h1 class="dashboard-title">Product Studio</h1>
+      <p class="dashboard-subtitle">Manage your inventory with ease</p>
+    </div>
+  </div>
+  <div class="stats-badge">
+    <span class="stats-count">{{ products().length }}</span>
+    <span class="stats-label">Products</span>
+  </div>
+</div>
 
+<!-- FORM PANEL -->
+<div class="form-panel" [ngClass]="{ 'editing': isEditing }">
+  <div class="form-panel-header">
+    <div class="form-panel-indicator"></div>
+    <h2 class="form-panel-title">{{ isEditing ? '✎ Edit Product' : '+ New Product' }}</h2>
+    <button class="cancel-btn" *ngIf="isEditing" (click)="cancelEdit()">✕ Cancel</button>
+  </div>
+
+  <div class="form-grid">
+    <div class="field-group">
+      <label class="field-label">Product Title</label>
+      <input
+        class="field-input"
+        [(ngModel)]="title"
+        placeholder="e.g. Premium Wireless Headphones"
+        [class.filled]="title"
+      />
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Price (₹)</label>
+      <div class="input-prefix-wrap">
+        <span class="input-prefix">₹</span>
+        <input
+          class="field-input prefixed"
+          [(ngModel)]="price"
+          type="number"
+          placeholder="0.00"
+          [class.filled]="price"
+        />
+      </div>
+    </div>
+
+    <div class="field-group full-width">
+      <label class="field-label">Image URL</label>
+      <input
+        class="field-input"
+        [(ngModel)]="image"
+        placeholder="https://example.com/image.jpg"
+        [class.filled]="image"
+      />
+    </div>
+  </div>
+
+  <!-- IMAGE PREVIEW -->
+  <div class="image-preview-row" *ngIf="image">
+    <div class="image-preview-wrap">
+      <img [src]="image" class="image-preview" alt="Preview" />
+      <span class="preview-label">Preview</span>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button
+      class="action-btn add-btn"
+      (click)="addProduct()"
+      [disabled]="isEditing || isSubmitting || !title || !price"
+    >
+      <span *ngIf="!isSubmitting">＋ Add Product</span>
+      <span *ngIf="isSubmitting && !isEditing">Adding…</span>
+    </button>
+
+    <button
+      class="action-btn update-btn"
+      (click)="updateProduct()"
+      [disabled]="!isEditing || isSubmitting || !title || !price"
+    >
+      <span *ngIf="!isSubmitting">✎ Update Product</span>
+      <span *ngIf="isSubmitting && isEditing">Updating…</span>
+    </button>
+  </div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div class="products-section">
+  <div class="section-header">
+    <h2 class="section-title">All Products</h2>
+    <button class="refresh-btn" (click)="loadProducts()" [disabled]="isLoading">
+      <span [class.spinning]="isLoading">⟳</span> Refresh
+    </button>
+  </div>
+
+  <!-- LOADING SKELETON -->
+  <div class="grid" *ngIf="isLoading">
+    <div class="card skeleton-card" *ngFor="let _ of [1,2,3,4,5,6]">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-line long"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" *ngIf="!isLoading && products().length === 0">
+    <div class="empty-icon">📦</div>
+    <p class="empty-text">No products yet. Add your first one above!</p>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <div class="grid" *ngIf="!isLoading && products().length > 0">
+    <div
+      class="card"
+      *ngFor="let p of products()"
+      [ngClass]="{ 'selected-card': selectedId === p.id }"
+    >
+      <div class="card-img-wrap">
+        <img [src]="getImageUrl(p.images)" [alt]="p.title" class="card-img"
+          onerror="this.src='https://picsum.photos/400/300'" />
+        <div class="card-badge">{{ p.category?.name || 'General' }}</div>
+        <div class="selected-ribbon" *ngIf="selectedId === p.id">Editing</div>
+      </div>
+
+      <div class="card-body">
+        <h3 class="card-title">{{ p.title }}</h3>
+        <p class="card-desc">{{ p.description }}</p>
+        <div class="card-footer">
+          <span class="card-price">₹ {{ p.price | number }}</span>
+          <div class="card-actions">
+            <button
+              class="icon-btn edit-icon-btn"
+              (click)="selectProduct(p)"
+              title="Edit"
+            >✎</button>
+            <button
+              class="icon-btn delete-icon-btn"
+              (click)="deleteProduct(p.id)"
+              [disabled]="deletingId === p.id"
+              title="Delete"
+            >
+              <span *ngIf="deletingId !== p.id">🗑</span>
+              <span *ngIf="deletingId === p.id">…</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

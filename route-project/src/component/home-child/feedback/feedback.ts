@@ -11,9 +11,9 @@ import { Router } from '@angular/router';
 export class Feedback {
   route=inject(Router);   // this is also a Inbuilt Service 
 
-  clickBTN(){
-    this.route.navigate(['about'],{
-      queryParams:{msg:'hello about section'}
-    })
-  }
+clickBTN(){
+  this.route.navigate(['/about'], {
+    queryParams: { msg: 'hello about section' }
+  });
+}
 }
