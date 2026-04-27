@@ -1,27 +1,36 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+  import { HttpClient } from '@angular/common/http';
+  import { inject, Injectable } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class ProductService {
-
-  private http = inject(HttpClient);
-  private API = 'https://api.escuelajs.co/api/v1/products';
-
-  getProducts() {
-    return this.http.get(this.API);
+  export interface Product {
+    id?: number;
+    title: string;
+    price: number;
+    description: string;
+    categoryId: number;
+    images: string[];
   }
 
-  addProduct(data: any) {
-    return this.http.post(this.API, data);
-  }
+  @Injectable({
+    providedIn: 'root',
+  })
+  export class ProductService {
 
-  updateProduct(id: number, data: any) {
-    return this.http.put(`${this.API}/${id}`, data);
-  }
+    private http = inject(HttpClient);
+    private API = 'https://api.escuelajs.co/api/v1/products';
 
-  deleteProduct(id: number) {
-    return this.http.delete(`${this.API}/${id}`);
+    getProducts() {
+      return this.http.get<Product[]>(`${this.API}?offset=0&limit=20`);
+    }
+
+    addProduct(data: Product) {
+      return this.http.post<Product>(this.API, data);
+    }
+
+    updateProduct(id: number, data: Product) {
+      return this.http.patch<Product>(`${this.API}/${id}`, data);
+    }
+
+    deleteProduct(id: number) {
+      return this.http.delete(`${this.API}/${id}`);
+    }
   }
-}

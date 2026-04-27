@@ -1,72 +1,56 @@
-<!-- NOTIFICATION TOAST -->
-<div class="toast" *ngIf="notification" [ngClass]="notification.type">
-  <span class="toast-icon">{{ notification.type === 'success' ? '✓' : '✕' }}</span>
-  {{ notification.message }}
-</div>
-
 <!-- HEADER -->
 <div class="dashboard-header">
   <div class="header-left">
     <div class="logo-mark">P</div>
     <div>
       <h1 class="dashboard-title">Product Studio</h1>
-      <p class="dashboard-subtitle">Manage your inventory with ease</p>
+      <p class="dashboard-subtitle">Manage your products visually</p>
     </div>
   </div>
+
   <div class="stats-badge">
-    <span class="stats-count">{{ products().length }}</span>
-    <span class="stats-label">Products</span>
+    <div class="stats-count">{{ products().length }}</div>
+    <div class="stats-label">Products</div>
   </div>
 </div>
 
-<!-- FORM PANEL -->
-<div class="form-panel" [ngClass]="{ 'editing': isEditing }">
+<!-- TOAST -->
+<div class="toast" *ngIf="notification" [ngClass]="notification.type">
+  {{ notification.message }}
+</div>
+
+<!-- FORM -->
+<div class="form-panel" [ngClass]="{ editing: isEditing }">
   <div class="form-panel-header">
     <div class="form-panel-indicator"></div>
-    <h2 class="form-panel-title">{{ isEditing ? '✎ Edit Product' : '+ New Product' }}</h2>
-    <button class="cancel-btn" *ngIf="isEditing" (click)="cancelEdit()">✕ Cancel</button>
+    <h3 class="form-panel-title">
+      {{ isEditing ? 'Update Product' : 'Add Product' }}
+    </h3>
+
+    <button *ngIf="isEditing" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
   </div>
 
   <div class="form-grid">
     <div class="field-group">
-      <label class="field-label">Product Title</label>
-      <input
-        class="field-input"
-        [(ngModel)]="title"
-        placeholder="e.g. Premium Wireless Headphones"
-        [class.filled]="title"
-      />
+      <label class="field-label">Title</label>
+      <input [(ngModel)]="title" class="field-input" placeholder="Product title" />
     </div>
 
     <div class="field-group">
-      <label class="field-label">Price (₹)</label>
-      <div class="input-prefix-wrap">
-        <span class="input-prefix">₹</span>
-        <input
-          class="field-input prefixed"
-          [(ngModel)]="price"
-          type="number"
-          placeholder="0.00"
-          [class.filled]="price"
-        />
-      </div>
+      <label class="field-label">Price</label>
+      <input [(ngModel)]="price" type="number" class="field-input" placeholder="Price" />
     </div>
 
     <div class="field-group full-width">
       <label class="field-label">Image URL</label>
-      <input
-        class="field-input"
-        [(ngModel)]="image"
-        placeholder="https://example.com/image.jpg"
-        [class.filled]="image"
-      />
+      <input [(ngModel)]="image" class="field-input" placeholder="Image URL" />
     </div>
   </div>
 
-  <!-- IMAGE PREVIEW -->
+  <!-- PREVIEW -->
   <div class="image-preview-row" *ngIf="image">
     <div class="image-preview-wrap">
-      <img [src]="image" class="image-preview" alt="Preview" />
+      <img [src]="image" class="image-preview" />
       <span class="preview-label">Preview</span>
     </div>
   </div>
@@ -74,85 +58,86 @@
   <div class="form-actions">
     <button
       class="action-btn add-btn"
-      (click)="addProduct()"
-      [disabled]="isEditing || isSubmitting || !title || !price"
+      *ngIf="!isEditing"
+      (click)="submit()"
+      [disabled]="isSubmitting"
     >
-      <span *ngIf="!isSubmitting">＋ Add Product</span>
-      <span *ngIf="isSubmitting && !isEditing">Adding…</span>
+      Add Product
     </button>
 
     <button
       class="action-btn update-btn"
-      (click)="updateProduct()"
-      [disabled]="!isEditing || isSubmitting || !title || !price"
+      *ngIf="isEditing"
+      (click)="submit()"
+      [disabled]="isSubmitting"
     >
-      <span *ngIf="!isSubmitting">✎ Update Product</span>
-      <span *ngIf="isSubmitting && isEditing">Updating…</span>
+      Update Product
     </button>
   </div>
 </div>
 
-<!-- PRODUCTS SECTION -->
+<!-- PRODUCTS -->
 <div class="products-section">
   <div class="section-header">
-    <h2 class="section-title">All Products</h2>
-    <button class="refresh-btn" (click)="loadProducts()" [disabled]="isLoading">
-      <span [class.spinning]="isLoading">⟳</span> Refresh
-    </button>
+    <h2 class="section-title">Products</h2>
+
+    <button class="refresh-btn" (click)="loadProducts()">Refresh</button>
   </div>
 
-  <!-- LOADING SKELETON -->
+  <!-- LOADING -->
   <div class="grid" *ngIf="isLoading">
-    <div class="card skeleton-card" *ngFor="let _ of [1,2,3,4,5,6]">
+    <div class="skeleton-card" *ngFor="let s of [1, 2, 3, 4, 5, 6]">
       <div class="skeleton-img"></div>
       <div class="skeleton-line long"></div>
       <div class="skeleton-line short"></div>
     </div>
   </div>
 
-  <!-- EMPTY STATE -->
-  <div class="empty-state" *ngIf="!isLoading && products().length === 0">
-    <div class="empty-icon">📦</div>
-    <p class="empty-text">No products yet. Add your first one above!</p>
-  </div>
-
-  <!-- PRODUCT GRID -->
+  <!-- GRID -->
   <div class="grid" *ngIf="!isLoading && products().length > 0">
     <div
       class="card"
       *ngFor="let p of products()"
-      [ngClass]="{ 'selected-card': selectedId === p.id }"
+      [ngClass]="{ 'selected-card': p.id === selectedId }"
     >
       <div class="card-img-wrap">
-        <img [src]="getImageUrl(p.images)" [alt]="p.title" class="card-img"
-          onerror="this.src='https://picsum.photos/400/300'" />
-        <div class="card-badge">{{ p.category?.name || 'General' }}</div>
-        <div class="selected-ribbon" *ngIf="selectedId === p.id">Editing</div>
+        <img 
+  [src]="getImage(p.images)" 
+  class="card-img"
+  (error)="onImgError($event)"
+/>
+
+        <span class="card-badge">ID {{ p.id }}</span>
+
+        <span *ngIf="p.id === selectedId" class="selected-ribbon"> Editing </span>
       </div>
 
       <div class="card-body">
         <h3 class="card-title">{{ p.title }}</h3>
         <p class="card-desc">{{ p.description }}</p>
+
         <div class="card-footer">
-          <span class="card-price">₹ {{ p.price | number }}</span>
+          <div class="card-price">₹ {{ p.price }}</div>
+
           <div class="card-actions">
-            <button
-              class="icon-btn edit-icon-btn"
-              (click)="selectProduct(p)"
-              title="Edit"
-            >✎</button>
+            <button class="icon-btn edit-icon-btn" (click)="selectProduct(p)">✏️</button>
+
             <button
               class="icon-btn delete-icon-btn"
-              (click)="deleteProduct(p.id)"
+              (click)="deleteProduct(p.id!)"
               [disabled]="deletingId === p.id"
-              title="Delete"
             >
-              <span *ngIf="deletingId !== p.id">🗑</span>
-              <span *ngIf="deletingId === p.id">…</span>
+              🗑
             </button>
           </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- EMPTY -->
+  <div class="empty-state" *ngIf="!isLoading && products().length === 0">
+    <div class="empty-icon">📦</div>
+    <p class="empty-text">No products found</p>
   </div>
 </div>

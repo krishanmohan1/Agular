@@ -1,4 +1,4 @@
-import { ProductService } from './../../../services/product';
+import { ProductService, Product } from './../../../services/product';
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgFor, NgIf, NgClass } from '@angular/common';
@@ -14,15 +14,17 @@ export class PageInfo implements OnInit {
 
   service = inject(ProductService);
 
-  products = signal<any[]>([]);
+  products = signal<Product[]>([]);
 
   title = '';
   price: any = '';
   image = '';
   selectedId: number | null = null;
+
   isLoading = false;
   isSubmitting = false;
   deletingId: number | null = null;
+
   notification: { message: string; type: 'success' | 'error' } | null = null;
 
   get isEditing(): boolean {
@@ -35,96 +37,72 @@ export class PageInfo implements OnInit {
 
   loadProducts() {
     this.isLoading = true;
+
     this.service.getProducts().subscribe({
-      next: (res: any) => {
-        this.products.set(res);
+      next: (res) => {
+        this.products.set(res || []);
         this.isLoading = false;
       },
       error: () => {
-        this.showNotification('Failed to load products.', 'error');
+        this.showNotification('Failed to load products', 'error');
         this.isLoading = false;
       }
     });
   }
 
-  addProduct() {
-    if (!this.title || !this.price) return;
+  submit() {
+    if (!this.title.trim() || !this.price || this.price <= 0) {
+      this.showNotification('Enter valid data', 'error');
+      return;
+    }
+
     this.isSubmitting = true;
 
-    const data = {
+    const data: Product = {
       title: this.title,
       price: Number(this.price),
-      description: 'Demo product',
-      categoryId: 2,
+      description: 'Product from dashboard',
+      categoryId: 1,
       images: [this.image || 'https://picsum.photos/400/300']
     };
 
-    this.service.addProduct(data).subscribe({
+    const req = this.isEditing
+      ? this.service.updateProduct(this.selectedId!, data)
+      : this.service.addProduct(data);
+
+    req.subscribe({
       next: () => {
         this.loadProducts();
         this.reset();
-        this.showNotification('Product added successfully!', 'success');
-        this.isSubmitting = false;
+        this.showNotification(this.isEditing ? 'Updated!' : 'Added!', 'success');
       },
-      error: () => {
-        this.showNotification('Failed to add product.', 'error');
-        this.isSubmitting = false;
-      }
+      error: () => this.showNotification('Operation failed', 'error'),
+      complete: () => (this.isSubmitting = false)
     });
   }
 
-  selectProduct(p: any) {
-    this.selectedId = p.id;
+  selectProduct(p: Product) {
+    this.selectedId = p.id!;
     this.title = p.title;
     this.price = p.price;
     this.image = p.images?.[0] || '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  updateProduct() {
-    if (!this.selectedId) return;
-    this.isSubmitting = true;
-
-    const data = {
-      title: this.title,
-      price: Number(this.price),
-      description: 'Updated product',
-      categoryId: 2,
-      images: [this.image || 'https://picsum.photos/400/300']
-    };
-
-    this.service.updateProduct(this.selectedId, data).subscribe({
-      next: () => {
-        this.loadProducts();
-        this.reset();
-        this.showNotification('Product updated successfully!', 'success');
-        this.isSubmitting = false;
-      },
-      error: () => {
-        this.showNotification('Failed to update product.', 'error');
-        this.isSubmitting = false;
-      }
-    });
-  }
-
   deleteProduct(id: number) {
     this.deletingId = id;
+
     this.service.deleteProduct(id).subscribe({
       next: () => {
         this.products.set(this.products().filter(p => p.id !== id));
-        this.showNotification('Product deleted.', 'success');
+        this.showNotification('Deleted!', 'success');
         this.deletingId = null;
-        if (this.selectedId === id) this.reset();
       },
       error: () => {
-        this.showNotification('Failed to delete product.', 'error');
+        this.showNotification('Delete failed', 'error');
         this.deletingId = null;
       }
     });
-  }
-
-  cancelEdit() {
-    this.reset();
   }
 
   reset() {
@@ -134,12 +112,48 @@ export class PageInfo implements OnInit {
     this.selectedId = null;
   }
 
-  showNotification(message: string, type: 'success' | 'error') {
-    this.notification = { message, type };
-    setTimeout(() => (this.notification = null), 3000);
+  cancelEdit() {
+    this.reset();
   }
 
-  getImageUrl(images: string[]): string {
-    return images?.[0] || 'https://picsum.photos/400/300';
+  showNotification(message: string, type: 'success' | 'error') {
+    this.notification = { message, type };
+    setTimeout(() => (this.notification = null), 2500);
   }
+
+  getImage(images: any): string {
+
+  const fallback = 'https://picsum.photos/400/300';
+
+  if (!images) return fallback;
+
+  let url: any = images;
+
+  // if array → take first element
+  if (Array.isArray(images)) {
+    url = images[0];
+  }
+
+  // if still array inside string → parse
+  if (typeof url === 'string') {
+    try {
+      if (url.startsWith('[')) {
+        const parsed = JSON.parse(url);
+        url = Array.isArray(parsed) ? parsed[0] : parsed;
+      }
+    } catch {}
+  }
+
+  // final validation
+  if (typeof url === 'string' && url.startsWith('http')) {
+    return url;
+  }
+
+  return fallback;
+}
+
+onImgError(event: any) {
+  event.target.src = 'https://picsum.photos/400/300';
+}
+
 }
